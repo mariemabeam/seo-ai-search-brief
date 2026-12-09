@@ -640,7 +640,7 @@
     <!-- Application Logic -->
     <script>
         // Default Google Apps Script Web App URL for automatic Google Sheet sync
-        const DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyU4aGKJYcou4EabhcupTOnBnktg7exmTPsQ0jGYwuXyOr-fC3Y3sRVQCv7RfvVqcjOEg/exec"; 
+        const DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyrC8QZaJqZLNbRmZtEUQWwCUB0KYmM-pdRFYSwcos35VTr_vCs8VIEfuYL-AnPe235fQ/exec"; 
 
         window.onload = function() {
             lucide.createIcons();
@@ -838,17 +838,24 @@
                 lucide.createIcons();
 
                 try {
-                    const targetUrl = `${webhookUrl}?payload=${encodeURIComponent(JSON.stringify(submittedData))}`;
-                    await fetch(targetUrl, {
-                        method: 'GET',
-                        mode: 'no-cors'
+                    // ส่งแบบ POST (body เป็น text/plain → ไม่ต้อง preflight) แทน GET + query string
+                    // เพื่อไม่ให้ URL ยาวเกินเมื่อกรอกภาษาไทยเยอะ และไม่ใช้ no-cors
+                    // เพื่อให้อ่านผลลัพธ์จริงจาก Apps Script ได้ (ไม่ขึ้น "สำเร็จ" หลอก)
+                    const res = await fetch(webhookUrl, {
+                        method: 'POST',
+                        body: JSON.stringify(submittedData)
                     });
+                    const result = await res.json();
+                    if (!result || result.status !== 'success') {
+                        throw new Error((result && result.message) || 'Apps Script ตอบกลับไม่สำเร็จ');
+                    }
 
                     statusBanner.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
                     statusBanner.innerHTML = '<i data-lucide="check-circle" class="w-3.5 h-3.5"></i><span>บันทึกข้อมูลเข้า Google Sheet อัตโนมัติเรียบร้อยแล้ว!</span>';
                     lucide.createIcons();
                     showToast('ส่งเข้า Google Sheet สำเร็จ!', 'ข้อมูลถูกบันทึกลงชีทของพิณเรียบร้อยแล้วค่ะ', 'success');
                 } catch (error) {
+                    console.error('Google Sheet sync failed:', error);
                     statusBanner.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200';
                     statusBanner.innerHTML = '<i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i><span>ส่งอัตโนมัติไม่สำเร็จ กรุณากดคัดลอกส่งในแชตหรือโหลด CSV แทนนะคะ</span>';
                     lucide.createIcons();
