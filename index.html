@@ -424,8 +424,8 @@
                         <span>กำลังตรวจสอบการเชื่อมต่อ Google Sheet...</span>
                     </div>
 
-                    <p class="text-sm text-slate-600 max-w-xl mx-auto leading-relaxed">
-                        <strong class="text-sc-navy">พิณ (SEO Executive - SC)</strong> ได้รับข้อมูลเรียบร้อยแล้ว คุณสามารถกดคัดลอกข้อความสรุปเพื่อส่งให้พิณใน <strong class="text-sc-orange">Line / Microsoft Teams</strong> หรือดาวน์โหลดไฟล์ <strong class="text-emerald-700">CSV</strong> สำรองไว้ได้ทันทีค่ะ
+                    <p id="summary-message" class="text-sm text-slate-600 max-w-xl mx-auto leading-relaxed">
+                        คุณสามารถกดคัดลอกข้อความสรุปเพื่อส่งให้พิณใน <strong class="text-sc-orange">Line / Microsoft Teams</strong> หรือดาวน์โหลดไฟล์ <strong class="text-emerald-700">CSV</strong> สำรองไว้ได้ทันทีค่ะ
                     </p>
 
                     <!-- Primary Action Buttons -->
@@ -640,7 +640,7 @@
     <!-- Application Logic -->
     <script>
         // Default Google Apps Script Web App URL for automatic Google Sheet sync
-        const DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyrC8QZaJqZLNbRmZtEUQWwCUB0KYmM-pdRFYSwcos35VTr_vCs8VIEfuYL-AnPe235fQ/exec"; 
+        const DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbztODkFX70gOzH-HRHMfZxj3prWyadQ01se9MsKXFN-wAto872SHeR2fh3OVzGXaVX1nQ/exec"; 
 
         window.onload = function() {
             lucide.createIcons();
@@ -852,12 +852,14 @@
 
                     statusBanner.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
                     statusBanner.innerHTML = '<i data-lucide="check-circle" class="w-3.5 h-3.5"></i><span>บันทึกข้อมูลเข้า Google Sheet อัตโนมัติเรียบร้อยแล้ว!</span>';
+                    document.getElementById('summary-message').innerHTML = '<strong class="text-sc-navy">พิณ (SEO Executive - SC)</strong> ได้รับข้อมูลเรียบร้อยแล้ว คุณสามารถกดคัดลอกข้อความสรุปเพื่อส่งให้พิณใน <strong class="text-sc-orange">Line / Microsoft Teams</strong> หรือดาวน์โหลดไฟล์ <strong class="text-emerald-700">CSV</strong> สำรองไว้ได้ทันทีค่ะ';
                     lucide.createIcons();
                     showToast('ส่งเข้า Google Sheet สำเร็จ!', 'ข้อมูลถูกบันทึกลงชีทของพิณเรียบร้อยแล้วค่ะ', 'success');
                 } catch (error) {
                     console.error('Google Sheet sync failed:', error);
                     statusBanner.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200';
                     statusBanner.innerHTML = '<i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i><span>ส่งอัตโนมัติไม่สำเร็จ กรุณากดคัดลอกส่งในแชตหรือโหลด CSV แทนนะคะ</span>';
+                    document.getElementById('summary-message').innerHTML = '<strong class="text-amber-700">ข้อมูลยังไม่ถึงพิณ</strong> กรุณากดคัดลอกข้อความสรุปแล้วส่งให้พิณใน <strong class="text-sc-orange">Line / Microsoft Teams</strong> หรือดาวน์โหลดไฟล์ <strong class="text-emerald-700">CSV</strong> ส่งให้แทนนะคะ';
                     lucide.createIcons();
                     showToast('เชื่อมต่อ Sheet ไม่สำเร็จ', 'สามารถกดคัดลอกสรุปส่งในแชตให้พิณได้เลยค่ะ', 'warning');
                 }
