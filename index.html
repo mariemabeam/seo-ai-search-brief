@@ -716,7 +716,7 @@
     <!-- Application Logic -->
     <script>
         // Default Google Apps Script Web App URL for automatic Google Sheet sync
-        const DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyXyycGZ2mCz6_AJwVFnK_ehVpL1oMvylhGeEnoaDwGL-Xu29mjgNdnR3GMx-IIamtf/exec";
+        const DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbz8MweNp4NVLZhGvOLmODDsFHDvr9idiQftxI9bBDEM9BaVwDRbuRSZDzEaLz22yTC4/exec";
 
         // Initialize Lucide icons on DOM ready & prevent premature Enter submit on step 1 & 2
         document.addEventListener('DOMContentLoaded', function() {
@@ -1094,7 +1094,7 @@ ${submittedData.insights}
             renderSummaryScreen();
 
             // Send data automatically to Google Sheet via embedded Webhook URL
-            const webhookUrl = (DEFAULT_WEBHOOK_URL || "").trim();
+            const webhookUrl = (DEFAULT_WEBHOOK_URL || "https://script.google.com/macros/s/AKfycbz8MweNp4NVLZhGvOLmODDsFHDvr9idiQftxI9bBDEM9BaVwDRbuRSZDzEaLz22yTC4/exec").trim();
             const statusBanner = document.getElementById('sheet-sync-status-banner');
 
             try {
