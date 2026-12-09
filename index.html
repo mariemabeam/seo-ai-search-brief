@@ -202,8 +202,9 @@
                             <button type="button" onclick="selectBu('แนวราบ (Low-Rise)')" class="bu-chip px-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-600 hover:border-sc-orange transition-all">แนวราบ (Low-Rise)</button>
                             <button type="button" onclick="selectBu('คอนโดมิเนียม (High-Rise)')" class="bu-chip px-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-600 hover:border-sc-orange transition-all">คอนโดมิเนียม (High-Rise)</button>
                             <button type="button" onclick="selectBu('SCX (Warehouse / Hospitality / Office)')" class="bu-chip px-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-600 hover:border-sc-orange transition-all">SCX (Warehouse / Hospitality / Office)</button>
-                            <button type="button" onclick="selectBu('SC Asset Corporate / Brand')" class="bu-chip px-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-600 hover:border-sc-orange transition-all">SC Asset Corporate / Brand</button>
+                            <button type="button" onclick="selectBu('SC Asset Corporate / Brand')" class="bu-chip px-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-600 hover:border-sc-orange transition-all">SC-CB</button>
                             <button type="button" onclick="selectBu('RueJai / บริการหลังการขาย')" class="bu-chip px-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-600 hover:border-sc-orange transition-all">RueJai / บริการหลังการขาย</button>
+                            <button type="button" onclick="selectBu('SCANVA')" class="bu-chip px-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-600 hover:border-sc-orange transition-all">SCANVA</button>
                         </div>
                         <input type="text" id="input-bu" placeholder="คลิกเลือกด้านบน หรือพิมพ์ระบุ BU / Engine ของคุณ" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-sc-orange focus:ring-2 focus:ring-orange-100 transition-all">
                     </div>
@@ -228,7 +229,7 @@
                     <div class="space-y-2.5">
                         <p class="block text-sm font-semibold text-sc-navy">
                             4. ช่องทางติดต่อกลับ <span class="text-sc-pink">*</span>
-                            <span class="text-xs font-normal text-slate-400">(กรอกอย่างน้อย 1 ช่องทาง)</span>
+                            <span class="text-xs font-normal text-slate-400">(รบกวนกรอกให้ครบเพื่อป้องกันข้อมูลตกหล่น)</span>
                         </p>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div class="space-y-1.5">
@@ -275,15 +276,15 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 hover:border-sc-orange cursor-pointer transition-all">
                                 <input type="checkbox" name="expectation" value="เพิ่มยอด Leads / ลงทะเบียนเข้าชมโครงการ" class="mt-0.5 accent-sc-orange w-4 h-4">
-                                <span class="text-xs sm:text-sm text-slate-700 font-medium">เพิ่มยอด Leads / ลงทะเบียนเข้าชมโครงการ</span>
+                                <span class="text-xs sm:text-sm text-slate-700 font-medium">เพิ่มยอด Leads Organics/ ลงทะเบียนเข้าชมโครงการ</span>
                             </label>
                             <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 hover:border-sc-orange cursor-pointer transition-all">
                                 <input type="checkbox" name="expectation" value="ดันอันดับติดหน้าแรก Google คำค้นหาทำเล/ประเภทบ้าน" class="mt-0.5 accent-sc-orange w-4 h-4">
-                                <span class="text-xs sm:text-sm text-slate-700 font-medium">ดันอันดับติดหน้าแรก Google คำค้นหาทำเล</span>
+                                <span class="text-xs sm:text-sm text-slate-700 font-medium">ดันอันดับติดหน้าแรก Google คำค้นหาทำเล หรืออื่น ๆ </span>
                             </label>
                             <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 hover:border-sc-orange cursor-pointer transition-all">
                                 <input type="checkbox" name="expectation" value="ให้ AI (ChatGPT, Gemini, AI Overview) แนะนำโครงการ" class="mt-0.5 accent-sc-orange w-4 h-4">
-                                <span class="text-xs sm:text-sm text-slate-700 font-medium">ให้ AI (ChatGPT, Gemini) แนะนำโครงการ</span>
+                                <span class="text-xs sm:text-sm text-slate-700 font-medium">ให้ AI (AI Overviews, AI Mode ,ChatGPT, Gemini etc.) แนะนำโครงการ</span>
                             </label>
                             <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 hover:border-sc-orange cursor-pointer transition-all">
                                 <input type="checkbox" name="expectation" value="สร้าง Brand Awareness สำหรับโครงการเปิดใหม่" class="mt-0.5 accent-sc-orange w-4 h-4">
@@ -317,7 +318,7 @@
                     <!-- Q6B: AI Search Prompts -->
                     <div class="space-y-2.5">
                         <label for="input-ai-kw" class="block text-sm font-semibold text-sc-navy">
-                            6.2 คำถามที่อยากให้ AI (ChatGPT, Gemini, AI Overview) แนะนำโครงการเรา <span class="text-sc-pink">*</span>
+                            6.2 Prompt/คำถามที่อยากให้ AI (ChatGPT, Gemini, AI Overview) Mentions หรือ Citations เรา <span class="text-sc-pink">*</span>
                         </label>
                         <div class="flex flex-wrap gap-1.5">
                             <button type="button" onclick="appendTag('input-ai-kw', 'แนะนำบ้านเดี่ยวโซน[ทำเล] งบ [XX] ล้าน')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-pink-100 text-slate-600 hover:text-sc-pink text-xs transition-colors">+ แนะนำบ้านเดี่ยวโซน... งบ... ล้าน</button>
