@@ -1,108 +1,20 @@
-<!DOCTYPE html>
-<html lang="th">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SC SEO & AI Search Quick Brief | แบบฟอร์มรวบรวมข้อมูล SEO & AI Search</title>
-    
-    <!-- Google Fonts: Prompt & Sarabun -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Prompt', 'Sarabun', 'sans-serif'],
-                    },
-                    colors: {
-                        'sc-navy': '#16243E',
-                        'sc-orange': '#F26522',
-                        'sc-pink': '#E11D74',
-                    },
-                    boxShadow: {
-                        'soft': '0 12px 32px -8px rgba(22, 36, 62, 0.12)',
-                        'card': '0 4px 20px -4px rgba(15, 23, 42, 0.06)',
-                    }
-                }
-            }
-        };
-    </script>
-
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <style>
-        body {
-            font-family: 'Prompt', 'Sarabun', sans-serif;
-            background-color: #F8FAFC;
-            color: #1E293B;
-        }
-        .gradient-navy {
-            background: linear-gradient(135deg, #16243E 0%, #213559 55%, #2B1F47 100%);
-        }
-        .gradient-accent {
-            background: linear-gradient(135deg, #F26522 0%, #E11D74 100%);
-        }
-        .fade-in {
-            animation: fadeIn 0.28s ease-out forwards;
-        }
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(6px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-    </style>
-</head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-orange-100 selection:text-sc-orange">
-
-    <!-- Top Sticky Navigation Header -->
-    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-            <!-- Brand Title -->
-            <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-9 h-9 rounded-xl gradient-navy flex items-center justify-center text-white font-bold text-xs tracking-wider shadow-sm shrink-0">
-                    SC
-                </div>
-                <div class="truncate">
-                    <h1 class="text-sm sm:text-base font-bold text-sc-navy leading-tight truncate">
-                        SEO & AI Search <span class="text-sc-orange">Quick Brief</span>
-                    </h1>
-                    <p class="text-[11px] text-slate-400 hidden sm:block">Internal Planning Form • SC Asset</p>
-                </div>
-            </div>
-
-            <!-- View Switcher Tabs -->
-            <nav class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/60 shrink-0">
-                <button type="button" id="nav-form-btn" onclick="switchView('form')" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-white text-sc-navy shadow-sm">
+            <nav class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/60">
+                <button id="nav-form-btn" onclick="switchView('form')" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-white text-sc-navy shadow-sm">
                     <i data-lucide="file-edit" class="w-4 h-4 text-sc-orange"></i>
                     <span>กรอกบรีฟ (3 นาที)</span>
                 </button>
-                <button type="button" id="nav-glossary-btn" onclick="switchView('glossary')" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-sc-navy">
+                <button id="nav-glossary-btn" onclick="switchView('glossary')" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-sc-navy">
                     <i data-lucide="book-open" class="w-4 h-4 text-sc-pink"></i>
                     <span>คำศัพท์น่ารู้</span>
                 </button>
             </nav>
         </div>
     </header>
-
-    <!-- Main Container -->
-    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
-
-        <!-- ========================================== -->
-        <!-- VIEW 1: BRIEF FORM & POST-SUBMIT SUMMARY   -->
-        <!-- ========================================== -->
-        <section id="view-form" class="space-y-6 fade-in">
-
+                    <span class="hidden md:inline">เชื่อม Sheet</span>
+                </button>
+            </nav>
+        </div>
+<!-- ... existing code ... -->
             <!-- Welcome / Form Usage Guide & Contact Banner -->
             <div id="intro-banner" class="gradient-navy rounded-3xl p-6 sm:p-8 text-white shadow-soft relative overflow-hidden">
                 <!-- Decorative background shapes -->
@@ -153,262 +65,7 @@
                     </div>
                 </div>
             </div>
-
-            <!-- 3-Step Progress Bar -->
-            <div id="progress-container" class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/80 shadow-card space-y-3">
-                <div class="grid grid-cols-3 gap-2">
-                    <button type="button" onclick="handleStepTabClick(1)" id="step-indicator-1" class="flex items-center gap-2 p-2 rounded-xl text-left transition-all bg-orange-50/70 border border-orange-200">
-                        <span id="step-badge-1" class="w-6 h-6 rounded-lg gradient-accent text-white font-bold text-xs flex items-center justify-center shrink-0">1</span>
-                        <div class="min-w-0">
-                            <p class="text-[11px] text-sc-orange font-semibold leading-none">ขั้นตอนที่ 1</p>
-                            <p class="text-xs font-bold text-sc-navy truncate mt-0.5">ข้อมูลโครงการ</p>
-                        </div>
-                    </button>
-
-                    <button type="button" onclick="handleStepTabClick(2)" id="step-indicator-2" class="flex items-center gap-2 p-2 rounded-xl text-left transition-all hover:bg-slate-50 border border-transparent">
-                        <span id="step-badge-2" class="w-6 h-6 rounded-lg bg-slate-100 text-slate-500 font-bold text-xs flex items-center justify-center shrink-0">2</span>
-                        <div class="min-w-0">
-                            <p class="text-[11px] text-slate-400 font-medium leading-none">ขั้นตอนที่ 2</p>
-                            <p class="text-xs font-semibold text-slate-600 truncate mt-0.5">เป้าหมาย & คำค้นหา</p>
-                        </div>
-                    </button>
-
-                    <button type="button" onclick="handleStepTabClick(3)" id="step-indicator-3" class="flex items-center gap-2 p-2 rounded-xl text-left transition-all hover:bg-slate-50 border border-transparent">
-                        <span id="step-badge-3" class="w-6 h-6 rounded-lg bg-slate-100 text-slate-500 font-bold text-xs flex items-center justify-center shrink-0">3</span>
-                        <div class="min-w-0">
-                            <p class="text-[11px] text-slate-400 font-medium leading-none">ขั้นตอนที่ 3</p>
-                            <p class="text-xs font-semibold text-slate-600 truncate mt-0.5">งบประมาณ & จุดขาย</p>
-                        </div>
-                    </button>
-                </div>
-
-                <!-- Progress Track -->
-                <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                    <div id="progress-bar-fill" class="h-full gradient-accent rounded-full transition-all duration-300" style="width: 33.33%;"></div>
-                </div>
-            </div>
-
-            <!-- ========================================== -->
-            <!-- MULTI-STEP BRIEF FORM                      -->
-            <!-- ========================================== -->
-            <form id="seo-brief-form" onsubmit="handleFormSubmit(event)" novalidate class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-card">
-
-                <!-- ==================== STEP 1 ==================== -->
-                <div id="form-step-1" class="space-y-6 fade-in">
-                    <div class="border-b border-slate-100 pb-4">
-                        <span class="text-xs font-semibold text-sc-orange uppercase tracking-wider">Step 1 of 3</span>
-                        <h3 class="text-lg font-bold text-sc-navy mt-0.5">ข้อมูลผู้กรอก & โครงการ / กลุ่มธุรกิจ</h3>
-                        <p class="text-xs text-slate-500 mt-1">ระบุกลุ่มธุรกิจและชื่อโครงการที่ต้องการให้ทีม SEO & AI Search เข้าไปช่วยดูแลค่ะ</p>
-                    </div>
-
-                    <!-- Q1: BU / Engine -->
-                    <div class="space-y-2.5">
-                        <label for="input-bu" class="block text-sm font-semibold text-sc-navy">
-                            1. กลุ่มธุรกิจ (BU / Engine) <span class="text-rose-500">*</span>
-                        </label>
-                        <div class="flex flex-wrap gap-2">
-                            <button type="button" onclick="selectBU(this, 'แนวราบ (บ้านเดี่ยว / ทาวน์โฮม)')" class="bu-chip px-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-600 hover:border-sc-orange hover:text-sc-orange transition-all">
-                                🏡 แนวราบ (บ้านเดี่ยว / ทาวน์โฮม)
-                            </button>
-                            <button type="button" onclick="selectBU(this, 'คอนโดมิเนียม (Condo)')" class="bu-chip px-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-600 hover:border-sc-orange hover:text-sc-orange transition-all">
-                                🏢 คอนโดมิเนียม (Condo)
-                            </button>
-                            <button type="button" onclick="selectBU(this, 'SCX (คลังสินค้า / โรงแรม / ออฟฟิศ)')" class="bu-chip px-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-600 hover:border-sc-orange hover:text-sc-orange transition-all">
-                                🏭 SCX (คลังสินค้า / โรงแรม / ออฟฟิศ)
-                            </button>
-                            <button type="button" onclick="selectBU(this, 'Corporate / แบรนด์องค์กร SC')" class="bu-chip px-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-600 hover:border-sc-orange hover:text-sc-orange transition-all">
-                                🌟 Corporate / แบรนด์องค์กร SC
-                            </button>
-                            <button type="button" onclick="selectBU(this, 'บริการ / ธุรกิจอื่น ๆ ในเครือ')" class="bu-chip px-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-600 hover:border-sc-orange hover:text-sc-orange transition-all">
-                                ✨ บริการ / ธุรกิจอื่น ๆ ในเครือ
-                            </button>
-                        </div>
-                        <input type="text" id="input-bu" oninput="syncBUChips(this.value)" placeholder="คลิกเลือกปุ่มด้านบน หรือพิมพ์ระบุกลุ่มธุรกิจ / โซนที่ดูแล..." class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-sc-orange focus:ring-2 focus:ring-orange-100 transition-all">
-                    </div>
-
-                    <!-- Q2: Name & Contact -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div class="space-y-2">
-                            <label for="input-name" class="block text-sm font-semibold text-sc-navy">
-                                2. ชื่อผู้กรอก & ทีมที่ดูแล <span class="text-rose-500">*</span>
-                            </label>
-                            <input type="text" id="input-name" placeholder="เช่น แนน (MKT แนวราบโซนเหนือ)" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-sc-orange focus:ring-2 focus:ring-orange-100 transition-all">
-                        </div>
-
-                        <div class="space-y-2">
-                            <label for="input-contact" class="block text-sm font-semibold text-sc-navy">
-                                ช่องทางติดต่อกลับ <span class="text-rose-500">*</span>
-                            </label>
-                            <input type="text" id="input-contact" placeholder="เช่น เบอร์โทร, อีเมล, Line หรือ MS Teams" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-sc-orange focus:ring-2 focus:ring-orange-100 transition-all">
-                        </div>
-                    </div>
-
-                    <!-- Q3: Brand / Project -->
-                    <div class="space-y-2">
-                        <label for="input-project" class="block text-sm font-semibold text-sc-navy">
-                            3. ชื่อแบรนด์ / โครงการ หรือกลุ่มธุรกิจที่ต้องการโฟกัส <span class="text-rose-500">*</span>
-                        </label>
-                        <input type="text" id="input-project" placeholder="เช่น บางกอก บูเลอวาร์ด รามอินทรา-วัชรพล / Reference สาทร-วงเวียนใหญ่ / SCX Logistics บางนา" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-sc-orange focus:ring-2 focus:ring-orange-100 transition-all">
-                        <p class="text-xs text-slate-400">หากดูแลหลายโครงการในโซนเดียวกัน สามารถพิมพ์คั่นด้วยเครื่องหมายจุลภาค (,) ได้เลยค่ะ</p>
-                    </div>
-
-                    <!-- Step 1 Footer -->
-                    <div class="pt-4 flex justify-end">
-                        <button type="button" onclick="goToStep(2)" class="w-full sm:w-auto px-7 py-3.5 rounded-xl gradient-accent text-white font-semibold text-sm shadow-md hover:opacity-95 transition-all flex items-center justify-center gap-2">
-                            <span>ถัดไป: เป้าหมาย & คำค้นหา</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- ==================== STEP 2 ==================== -->
-                <div id="form-step-2" class="hidden space-y-6 fade-in">
-                    <div class="border-b border-slate-100 pb-4">
-                        <span class="text-xs font-semibold text-sc-orange uppercase tracking-wider">Step 2 of 3</span>
-                        <h3 class="text-lg font-bold text-sc-navy mt-0.5">ความคาดหวัง & คำค้นหาที่อยากให้ติดอันดับ</h3>
-                        <p class="text-xs text-slate-500 mt-1">เลือกผลลัพธ์ที่คาดหวัง พร้อมระบุคำที่ลูกค้ามักใช้ค้นหาบน Google และถาม AI ค่ะ</p>
-                    </div>
-
-                    <!-- Q4: Expectations -->
-                    <div class="space-y-2.5">
-                        <label class="block text-sm font-semibold text-sc-navy">
-                            4. ความคาดหวังหลักจากการทำ SEO & AI Search <span class="text-xs font-normal text-slate-400">(เลือกได้มากกว่า 1 ข้อ)</span> <span class="text-rose-500">*</span>
-                        </label>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <label class="flex items-start gap-2.5 p-3.5 rounded-xl border border-slate-200 hover:border-orange-300 cursor-pointer transition-all">
-                                <input type="checkbox" name="expectation" value="ติดหน้าแรก Google เพิ่มคนเข้าเว็บแบบธรรมชาติ (Organic Traffic)" class="mt-0.5 accent-sc-orange w-4 h-4 rounded">
-                                <span class="text-xs sm:text-sm text-slate-700 leading-snug">ติดหน้าแรก Google เพิ่มคนเข้าเว็บแบบธรรมชาติ (Organic Traffic)</span>
-                            </label>
-
-                            <label class="flex items-start gap-2.5 p-3.5 rounded-xl border border-slate-200 hover:border-orange-300 cursor-pointer transition-all">
-                                <input type="checkbox" name="expectation" value="ให้ AI (ChatGPT, Gemini, AI Overview) แนะนำโครงการ/แบรนด์" class="mt-0.5 accent-sc-orange w-4 h-4 rounded">
-                                <span class="text-xs sm:text-sm text-slate-700 leading-snug">ให้ AI (ChatGPT, Gemini, AI Overview) แนะนำโครงการ/แบรนด์</span>
-                            </label>
-
-                            <label class="flex items-start gap-2.5 p-3.5 rounded-xl border border-slate-200 hover:border-orange-300 cursor-pointer transition-all">
-                                <input type="checkbox" name="expectation" value="เพิ่มยอด Lead / ลงทะเบียนนัดชมโครงการจากคนที่ค้นหาจริง" class="mt-0.5 accent-sc-orange w-4 h-4 rounded">
-                                <span class="text-xs sm:text-sm text-slate-700 leading-snug">เพิ่มยอด Lead / ลงทะเบียนนัดชมโครงการจากคนที่ค้นหาจริง</span>
-                            </label>
-
-                            <label class="flex items-start gap-2.5 p-3.5 rounded-xl border border-slate-200 hover:border-orange-300 cursor-pointer transition-all">
-                                <input type="checkbox" name="expectation" value="ให้ AI ตอบข้อมูลสเปก ราคา และจุดเด่นได้แม่นยำ ไม่ดึงข้อมูลเก่า" class="mt-0.5 accent-sc-orange w-4 h-4 rounded">
-                                <span class="text-xs sm:text-sm text-slate-700 leading-snug">ให้ AI ตอบข้อมูลสเปก ราคา และจุดเด่นได้แม่นยำ ไม่ดึงข้อมูลเก่า</span>
-                            </label>
-
-                            <label class="flex items-start gap-2.5 p-3.5 rounded-xl border border-slate-200 hover:border-orange-300 cursor-pointer transition-all">
-                                <input type="checkbox" name="expectation" value="สร้าง Brand Mention & ความน่าเชื่อถือชนะคู่แข่งในทำเลเดียวกัน" class="mt-0.5 accent-sc-orange w-4 h-4 rounded">
-                                <span class="text-xs sm:text-sm text-slate-700 leading-snug">สร้าง Brand Mention & ความน่าเชื่อถือชนะคู่แข่งในทำเลเดียวกัน</span>
-                            </label>
-
-                            <label class="flex items-start gap-2.5 p-3.5 rounded-xl border border-slate-200 hover:border-orange-300 cursor-pointer transition-all">
-                                <input type="checkbox" name="expectation" value="อื่น ๆ" onchange="toggleExpectationOther(this)" class="mt-0.5 accent-sc-orange w-4 h-4 rounded">
-                                <span class="text-xs sm:text-sm text-slate-700 leading-snug">อื่น ๆ (โปรดระบุเพิ่มเติม)</span>
-                            </label>
-                        </div>
-                        <input type="text" id="input-expectation-other" placeholder="ระบุความคาดหวังเพิ่มเติมของคุณ..." class="hidden w-full px-4 py-2.5 rounded-xl border border-orange-200 bg-orange-50/30 text-sm focus:outline-none focus:border-sc-orange transition-all">
-                    </div>
-
-                    <!-- Q5: Google Keywords -->
-                    <div class="space-y-2.5">
-                        <label for="input-google-kw" class="block text-sm font-semibold text-sc-navy">
-                            5. คำค้นหาที่อยากให้ติดหน้าแรกบน Google Search <span class="text-rose-500">*</span>
-                        </label>
-                        <p class="text-xs text-slate-500">คำสั้น ๆ หรือทำเลที่ลูกค้าพิมพ์เสิร์ชบน Google (คลิกตัวอย่างเพื่อเติมและแก้ทำเลได้ค่ะ)</p>
-                        <div class="flex flex-wrap gap-1.5">
-                            <button type="button" onclick="appendTag('input-google-kw', 'บ้านเดี่ยว ราชพฤกษ์')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-orange-100 text-slate-700 hover:text-sc-orange text-xs transition-colors">+ บ้านเดี่ยว ราชพฤกษ์</button>
-                            <button type="button" onclick="appendTag('input-google-kw', 'บ้านหรู ปิ่นเกล้า-บรมราชชนนี')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-orange-100 text-slate-700 hover:text-sc-orange text-xs transition-colors">+ บ้านหรู ปิ่นเกล้า-บรมฯ</button>
-                            <button type="button" onclick="appendTag('input-google-kw', 'คอนโดเลี้ยงสัตว์ได้ ใกล้ BTS')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-orange-100 text-slate-700 hover:text-sc-orange text-xs transition-colors">+ คอนโดเลี้ยงสัตว์ได้ ใกล้ BTS</button>
-                            <button type="button" onclick="appendTag('input-google-kw', 'คลังสินค้าให้เช่า บางนา')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-orange-100 text-slate-700 hover:text-sc-orange text-xs transition-colors">+ คลังสินค้าให้เช่า บางนา</button>
-                        </div>
-                        <textarea id="input-google-kw" rows="3" placeholder="เช่น บ้านเดี่ยว รามอินทรา, บ้านหรูใกล้ทางด่วน, คอนโดใกล้ MRT ลาดพร้าว..." class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-sc-orange focus:ring-2 focus:ring-orange-100 transition-all"></textarea>
-                    </div>
-
-                    <!-- Q6: AI Search Prompts -->
-                    <div class="space-y-2.5">
-                        <label for="input-ai-kw" class="block text-sm font-semibold text-sc-navy">
-                            6. คำถามหรือประโยคที่อยากให้ AI (ChatGPT / Gemini / Google AI) แนะนำเรา <span class="text-rose-500">*</span>
-                        </label>
-                        <p class="text-xs text-slate-500">ประโยคคำถามยาว ๆ เชิงขอคำแนะนำหรือเปรียบเทียบที่ลูกค้ามักพิมพ์ถาม AI</p>
-                        <div class="flex flex-wrap gap-1.5">
-                            <button type="button" onclick="appendTag('input-ai-kw', 'แนะนำบ้านเดี่ยวโซน... งบ 15-25 ล้าน โครงการไหนน่าซื้อ')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-orange-100 text-slate-700 hover:text-sc-orange text-xs transition-colors">+ แนะนำบ้านเดี่ยวโซน... งบ 15-25 ล้าน</button>
-                            <button type="button" onclick="appendTag('input-ai-kw', 'เปรียบเทียบคอนโดเลี้ยงสัตว์ได้ใกล้สาทร ที่ไหนส่วนกลางคุ้มสุด')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-orange-100 text-slate-700 hover:text-sc-orange text-xs transition-colors">+ เปรียบเทียบคอนโดเลี้ยงสัตว์ได้ใกล้สาทร</button>
-                            <button type="button" onclick="appendTag('input-ai-kw', 'บ้านเดี่ยวใกล้โรงเรียนนานาชาติโซนบางนา มีโครงการไหนบ้าง')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-orange-100 text-slate-700 hover:text-sc-orange text-xs transition-colors">+ บ้านใกล้ รร.นานาชาติ</button>
-                            <button type="button" onclick="appendTag('input-ai-kw', 'คลังสินค้าให้เช่าใกล้สนามบินสุวรรณภูมิ เจ้าไหนมาตรฐานดี')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-orange-100 text-slate-700 hover:text-sc-orange text-xs transition-colors">+ คลังสินค้าให้เช่าใกล้สุวรรณภูมิ</button>
-                        </div>
-                        <textarea id="input-ai-kw" rows="3" placeholder="เช่น อยากซื้อบ้านเดี่ยวใกล้ทางด่วนโซนพระราม 5 งบ 15 ล้าน มีโครงการไหนน่าสนใจบ้าง..." class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-sc-orange focus:ring-2 focus:ring-orange-100 transition-all"></textarea>
-                    </div>
-
-                    <!-- Step 2 Navigation -->
-                    <div class="pt-4 flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
-                        <button type="button" onclick="goToStep(1)" class="w-full sm:w-auto px-5 py-3 rounded-xl border border-slate-200 text-slate-600 font-medium text-sm hover:bg-slate-50 transition-all flex items-center justify-center gap-2">
-                            <i data-lucide="arrow-left" class="w-4 h-4"></i>
-                            <span>ย้อนกลับ</span>
-                        </button>
-                        <button type="button" onclick="goToStep(3)" class="w-full sm:w-auto px-7 py-3.5 rounded-xl gradient-accent text-white font-semibold text-sm shadow-md hover:opacity-95 transition-all flex items-center justify-center gap-2">
-                            <span>ถัดไป: งบประมาณ & จุดขาย</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- ==================== STEP 3 ==================== -->
-                <div id="form-step-3" class="hidden space-y-6 fade-in">
-                    <div class="border-b border-slate-100 pb-4">
-                        <span class="text-xs font-semibold text-sc-orange uppercase tracking-wider">Step 3 of 3</span>
-                        <h3 class="text-lg font-bold text-sc-navy mt-0.5">งบประมาณเบื้องต้น & อินไซด์จุดขายเชิงลึก</h3>
-                        <p class="text-xs text-slate-500 mt-1">ขั้นตอนสุดท้ายแล้วค่ะ! ข้อมูลอินไซด์หน้างานจะช่วยให้ทีมปั้นคอนเทนต์ชนะคู่แข่งบน AI Search ได้คมชัดมากยิ่งขึ้น</p>
-                    </div>
-
-                    <!-- Q7: Estimated Monthly Budget -->
-                    <div class="space-y-2.5">
-                        <label class="block text-sm font-semibold text-sc-navy">
-                            7. งบประมาณโดยประมาณสำหรับทำ SEO & AI Search ปีหน้า (ต่อเดือน) <span class="text-rose-500">*</span>
-                        </label>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <label class="budget-option flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-orange-300 cursor-pointer transition-all">
-                                <input type="radio" name="budget" value="ต่ำกว่า 20,000 บาท / เดือน" onchange="handleBudgetChange(this)" class="mt-1 accent-sc-orange w-4 h-4">
-                                <div>
-                                    <p class="text-sm font-semibold text-sc-navy">ต่ำกว่า 20,000 บาท / เดือน</p>
-                                    <p class="text-xs text-slate-500 mt-0.5">เน้นปรับพื้นฐานเว็บไซต์ & ดันคีย์เวิร์ดหลักเฉพาะจุด</p>
-                                </div>
-                            </label>
-
-                            <label class="budget-option flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-orange-300 cursor-pointer transition-all">
-                                <input type="radio" name="budget" value="20,000 - 40,000 บาท / เดือน" onchange="handleBudgetChange(this)" class="mt-1 accent-sc-orange w-4 h-4">
-                                <div>
-                                    <p class="text-sm font-semibold text-sc-navy">20,000 - 40,000 บาท / เดือน</p>
-                                    <p class="text-xs text-slate-500 mt-0.5">ดันอันดับ Google + ปั้นคอนเทนต์ติด AI Search ต่อเนื่อง</p>
-                                </div>
-                            </label>
-
-                            <label class="budget-option flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-orange-300 cursor-pointer transition-all">
-                                <input type="radio" name="budget" value="40,000 - 70,000 บาท / เดือน" onchange="handleBudgetChange(this)" class="mt-1 accent-sc-orange w-4 h-4">
-                                <div>
-                                    <p class="text-sm font-semibold text-sc-navy">40,000 - 70,000 บาท / เดือน</p>
-                                    <p class="text-xs text-slate-500 mt-0.5">รุกทำเลแข่งขันสูง + ขยาย Brand Mention & Citations</p>
-                                </div>
-                            </label>
-
-                            <label class="budget-option flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-orange-300 cursor-pointer transition-all">
-                                <input type="radio" name="budget" value="มากกว่า 70,000 บาท / เดือน" onchange="handleBudgetChange(this)" class="mt-1 accent-sc-orange w-4 h-4">
-                                <div>
-                                    <p class="text-sm font-semibold text-sc-navy">มากกว่า 70,000 บาท / เดือน</p>
-                                    <p class="text-xs text-slate-500 mt-0.5">สเกลเต็มรูปแบบ ครอบคลุมหลายโครงการ / กลุ่มคำค้นหาใหญ่</p>
-                                </div>
-                            </label>
-
-                            <label class="budget-option sm:col-span-2 flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-orange-300 cursor-pointer transition-all">
-                                <input type="radio" name="budget" value="ยังไม่แน่ใจ / อยากให้ทีม SEO ช่วยประเมินงบที่เหมาะสมให้ก่อน" onchange="handleBudgetChange(this)" class="mt-1 accent-sc-orange w-4 h-4">
-                                <div>
-                                    <p class="text-sm font-semibold text-sc-navy">ยังไม่แน่ใจ / อยากให้ทีม SEO ช่วยประเมินงบที่เหมาะสมให้ก่อน</p>
-                                    <p class="text-xs text-slate-500 mt-0.5">ให้พิณช่วยวิเคราะห์ปริมาณการค้นหาและความยากของคู่แข่งในทำเลเพื่อเสนอแผนงบประมาณ</p>
-                                </div>
-                            </label>
-                        </div>
-
-                        <input type="text" id="input-budget-note" placeholder="หมายเหตุงบประมาณเพิ่มเติม (ไม่บังคับ) เช่น งบสำหรับช่วง Launch Q2 หรือแชร์งบรวม 3 โครงการในโซน..." class="hidden w-full px-4 py-2.5 rounded-xl border border-orange-200 bg-orange-50/30 text-sm focus:outline-none focus:border-sc-orange transition-all">
-                    </div>
-
+<!-- ... existing code ... -->
                     <!-- Q8: Deep Selling Insights & Competitors (Optional) -->
                     <div class="space-y-2.5">
                         <label for="input-insights" class="block text-sm font-semibold text-sc-navy">
@@ -493,48 +150,40 @@
                         </button>
                     </div>
                 </div>
-
-                <!-- Structured Data Review Card -->
-                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-card space-y-4">
-                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                        <h3 class="text-base font-bold text-sc-navy flex items-center gap-2">
-                            <i data-lucide="clipboard-check" class="w-5 h-5 text-sc-orange"></i>
-                            <span>สรุปข้อมูลบรีฟที่คุณส่ง</span>
-                        </h3>
-                        <span id="summary-timestamp" class="text-xs text-slate-400"></span>
-                    </div>
-
-                    <div id="summary-details-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
-                        <!-- Dynamically populated by renderSummaryScreen() -->
-                    </div>
+<!-- ... existing code ... -->
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 md:col-span-2">
+                    <p class="text-xs text-slate-400 font-medium">อินไซด์จุดขายเชิงลึก & คู่แข่งในทำเล</p>
+                    <p class="text-slate-700 mt-1 whitespace-pre-line leading-relaxed">${escapeHtml(submittedData.insights)}</p>
                 </div>
+            `;
 
-                <!-- Chat Message Preview Box -->
-                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-card space-y-3">
-                    <div class="flex items-center justify-between gap-2">
-                        <div>
-                            <h3 class="text-sm font-bold text-sc-navy">ตัวอย่างข้อความสำหรับส่งใน Line / Microsoft Teams</h3>
-                            <p class="text-xs text-slate-400">จัดรูปแบบให้อ่านง่ายพร้อมส่งต่อให้ทีมได้ทันที</p>
-                        </div>
-                        <button type="button" onclick="copyChatSummary()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-orange-50 text-sc-navy hover:text-sc-orange text-xs font-semibold transition-colors flex items-center gap-1.5 shrink-0">
-                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                            <span>คัดลอกข้อความ</span>
-                        </button>
-                    </div>
-                    <pre id="chat-preview-box" class="bg-slate-900 text-slate-100 rounded-2xl p-4 sm:p-5 text-xs sm:text-sm font-sans whitespace-pre-wrap leading-relaxed overflow-x-auto"></pre>
-                </div>
+            // Populate Formatted Chat Message
+            const chatText = `📌 *SC SEO & AI Search Quick Brief*
+━━━━━━━━━━━━━━━━━━━━
+🏢 *กลุ่มธุรกิจ:* ${submittedData.bu}
+👤 *ผู้กรอก:* ${submittedData.name}
+📞 *ติดต่อกลับ:* ${submittedData.contact}
+🏠 *โครงการ/ธุรกิจ:* ${submittedData.project}
 
-                <!-- Submit Another Project Button -->
-                <div class="flex justify-center pt-2">
-                    <button type="button" onclick="resetBriefForm()" class="px-6 py-3 rounded-xl bg-white border border-slate-200 hover:border-sc-orange text-sc-navy hover:text-sc-orange font-semibold text-sm shadow-sm transition-all flex items-center gap-2">
-                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
-                        <span>กรอกบรีฟโครงการ / กลุ่มธุรกิจอื่นเพิ่มเติม</span>
-                    </button>
-                </div>
-            </div>
+🎯 *ความคาดหวัง:*
+${submittedData.expectations.map(e => `• ${e}`).join('\n')}
 
-        </section>
+🔍 *คำที่อยากให้ติด Google:*
+${submittedData.googleKeywords}
 
+🤖 *คำถามที่อยากให้ติด AI Search:*
+${submittedData.aiKeywords}
+
+💰 *Budget ปีหน้า (ต่อเดือน):* ${submittedData.budget}
+💡 *อินไซด์จุดขาย & คู่แข่งในทำเล:*
+${submittedData.insights}
+━━━━━━━━━━━━━━━━━━━━
+ส่งข้อมูลให้พิณ (SEO Executive) เรียบร้อยค่ะ 🙌`;
+
+            document.getElementById('chat-preview-box').textContent = chatText;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+<!-- ... existing code ... -->
         <!-- ========================================== -->
         <!-- VIEW 2: GLOSSARY (SEO/AIO/AEO/GEO + 3 NEW) -->
         <!-- ========================================== -->
@@ -700,218 +349,22 @@
         </div>
     </footer>
 
-    <!-- Toast Notification -->
-    <div id="toast-notification" class="hidden fixed bottom-5 right-5 z-50 max-w-sm w-[calc(100%-2.5rem)] sm:w-auto bg-sc-navy text-white px-4 py-3.5 rounded-2xl shadow-xl border border-white/10 fade-in">
-        <div class="flex items-start gap-3">
-            <div id="toast-icon" class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
-                <i data-lucide="check" class="w-4 h-4"></i>
-            </div>
-            <div class="pr-2">
-                <p id="toast-title" class="text-sm font-bold leading-snug"></p>
-                <p id="toast-message" class="text-xs text-slate-300 mt-0.5 leading-relaxed"></p>
-            </div>
-        </div>
-    </div>
-
     <!-- Application Logic -->
     <script>
         // Default Google Apps Script Web App URL for automatic Google Sheet sync
-        const DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbww0wR4GkvcqONcRpnzxrXf-Z6u8oBegDkJAAbcuSXR0Uh7EO8QLqGs_i5ScRzXK-UeKw/exec";
+        const DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyhNBHB4ZMBh4jugOvDwZtaMp4GpYbtIx0TtrhOMh01qYHMfgRu2-s6TnAX9AhP0GVXPA/exec"; 
 
-        // Initialize Lucide icons on DOM ready & prevent premature Enter submit on step 1 & 2
-        document.addEventListener('DOMContentLoaded', function() {
-            if (window.lucide) {
-                lucide.createIcons();
-            }
-
-            const formEl = document.getElementById('seo-brief-form');
-            if (formEl) {
-                formEl.addEventListener('keydown', function(e) {
-                    if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'submit') {
-                        e.preventDefault();
-                        if (currentStep < 3) {
-                            goToStep(currentStep + 1);
-                        }
-                    }
-                });
-            }
-        });
+        // Initialize Lucide icons on window load
+        window.onload = function() {
+            lucide.createIcons();
+        };
 
         let currentStep = 1;
         let submittedData = null;
-        let isSubmitting = false;
 
         // Switch between 'form' and 'glossary' views
         function switchView(viewName) {
-            const viewForm = document.getElementById('view-form');
-            const viewGlossary = document.getElementById('view-glossary');
-            const btnForm = document.getElementById('nav-form-btn');
-            const btnGlossary = document.getElementById('nav-glossary-btn');
-
-            if (viewName === 'glossary') {
-                viewForm.classList.add('hidden');
-                viewGlossary.classList.remove('hidden');
-
-                btnGlossary.className = 'flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-white text-sc-navy shadow-sm';
-                btnForm.className = 'flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-sc-navy';
-            } else {
-                viewGlossary.classList.add('hidden');
-                viewForm.classList.remove('hidden');
-
-                btnForm.className = 'flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-white text-sc-navy shadow-sm';
-                btnGlossary.className = 'flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-sc-navy';
-            }
-
-            if (window.lucide) lucide.createIcons();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        // Validate fields for a specific step before moving forward
-        function validateStep(step) {
-            if (step === 1) {
-                const bu = document.getElementById('input-bu').value.trim();
-                const name = document.getElementById('input-name').value.trim();
-                const contact = document.getElementById('input-contact').value.trim();
-                const project = document.getElementById('input-project').value.trim();
-
-                if (!bu) {
-                    showToast('กรุณาระบุกลุ่มธุรกิจ (BU)', 'คลิกเลือกปุ่มกลุ่มธุรกิจ หรือพิมพ์ระบุในข้อ 1 ก่อนนะคะ', 'warning');
-                    document.getElementById('input-bu').focus();
-                    return false;
-                }
-                if (!name) {
-                    showToast('กรุณาระบุชื่อผู้กรอก & ทีม', 'เติมชื่อผู้กรอกในข้อ 2 เพื่อให้พิณติดต่อกลับได้ถูกคนนะคะ', 'warning');
-                    document.getElementById('input-name').focus();
-                    return false;
-                }
-                if (!contact) {
-                    showToast('กรุณาระบุช่องทางติดต่อกลับ', 'ระบุเบอร์โทร อีเมล หรือ Line / Teams ในข้อ 2 ก่อนนะคะ', 'warning');
-                    document.getElementById('input-contact').focus();
-                    return false;
-                }
-                if (!project) {
-                    showToast('กรุณาระบุชื่อแบรนด์ / โครงการ', 'ระบุชื่อโครงการหรือธุรกิจที่ต้องการโฟกัสในข้อ 3 ก่อนนะคะ', 'warning');
-                    document.getElementById('input-project').focus();
-                    return false;
-                }
-            }
-
-            if (step === 2) {
-                const checkedExpectations = document.querySelectorAll('input[name="expectation"]:checked');
-                const googleKw = document.getElementById('input-google-kw').value.trim();
-                const aiKw = document.getElementById('input-ai-kw').value.trim();
-
-                if (checkedExpectations.length === 0) {
-                    showToast('กรุณาเลือกความคาดหวังอย่างน้อย 1 ข้อ', 'ติ๊กเลือกเป้าหมายในข้อ 4 ก่อนไปขั้นตอนถัดไปนะคะ', 'warning');
-                    return false;
-                }
-                if (!googleKw) {
-                    showToast('กรุณาระบุคำค้นหาบน Google', 'พิมพ์คีย์เวิร์ดหรือกดปุ่มตัวอย่างในข้อ 5 ก่อนนะคะ', 'warning');
-                    document.getElementById('input-google-kw').focus();
-                    return false;
-                }
-                if (!aiKw) {
-                    showToast('กรุณาระบุคำถามบน AI Search', 'พิมพ์ตัวอย่างคำถามที่อยากให้ AI แนะนำในข้อ 6 ก่อนนะคะ', 'warning');
-                    document.getElementById('input-ai-kw').focus();
-                    return false;
-                }
-            }
-
-            return true;
-        }
-
-        // Handle clicking on top step indicator tabs
-        function handleStepTabClick(targetStep) {
-            if (targetStep === currentStep) return;
-            goToStep(targetStep);
-        }
-
-        // Navigate between steps 1, 2, and 3
-        function goToStep(targetStep) {
-            if (targetStep > currentStep) {
-                for (let s = currentStep; s < targetStep; s++) {
-                    if (!validateStep(s)) return;
-                }
-            }
-
-            currentStep = targetStep;
-
-            for (let i = 1; i <= 3; i++) {
-                const stepPanel = document.getElementById(`form-step-${i}`);
-                const indicator = document.getElementById(`step-indicator-${i}`);
-                const badge = document.getElementById(`step-badge-${i}`);
-                const labelTop = indicator.querySelector('p:first-child');
-                const labelTitle = indicator.querySelector('p:last-child');
-
-                if (i === currentStep) {
-                    stepPanel.classList.remove('hidden');
-                    indicator.className = 'flex items-center gap-2 p-2 rounded-xl text-left transition-all bg-orange-50/70 border border-orange-200';
-                    badge.className = 'w-6 h-6 rounded-lg gradient-accent text-white font-bold text-xs flex items-center justify-center shrink-0';
-                    badge.textContent = i;
-                    labelTop.className = 'text-[11px] text-sc-orange font-semibold leading-none';
-                    labelTitle.className = 'text-xs font-bold text-sc-navy truncate mt-0.5';
-                } else if (i < currentStep) {
-                    stepPanel.classList.add('hidden');
-                    indicator.className = 'flex items-center gap-2 p-2 rounded-xl text-left transition-all bg-emerald-50/60 border border-emerald-200/80';
-                    badge.className = 'w-6 h-6 rounded-lg bg-emerald-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
-                    badge.textContent = '✓';
-                    labelTop.className = 'text-[11px] text-emerald-600 font-semibold leading-none';
-                    labelTitle.className = 'text-xs font-semibold text-sc-navy truncate mt-0.5';
-                } else {
-                    stepPanel.classList.add('hidden');
-                    indicator.className = 'flex items-center gap-2 p-2 rounded-xl text-left transition-all hover:bg-slate-50 border border-transparent';
-                    badge.className = 'w-6 h-6 rounded-lg bg-slate-100 text-slate-500 font-bold text-xs flex items-center justify-center shrink-0';
-                    badge.textContent = i;
-                    labelTop.className = 'text-[11px] text-slate-400 font-medium leading-none';
-                    labelTitle.className = 'text-xs font-semibold text-slate-600 truncate mt-0.5';
-                }
-            }
-
-            const progressFill = document.getElementById('progress-bar-fill');
-            if (progressFill) {
-                progressFill.style.width = `${(currentStep / 3) * 100}%`;
-            }
-
-            if (window.lucide) lucide.createIcons();
-            const progressEl = document.getElementById('progress-container');
-            if (progressEl) {
-                progressEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        }
-
-        // Select BU quick chip
-        function selectBU(btnElement, value) {
-            const inputBu = document.getElementById('input-bu');
-            inputBu.value = value;
-            document.querySelectorAll('.bu-chip').forEach(btn => {
-                btn.classList.remove('border-sc-orange', 'bg-orange-50', 'text-sc-orange', 'font-semibold');
-            });
-            btnElement.classList.add('border-sc-orange', 'bg-orange-50', 'text-sc-orange', 'font-semibold');
-        }
-
-        // Sync chip highlight if user types manually
-        function syncBUChips(typedVal) {
-            const cleanVal = typedVal.trim();
-            document.querySelectorAll('.bu-chip').forEach(btn => {
-                if (btn.textContent.includes(cleanVal) && cleanVal.length > 3) {
-                    btn.classList.add('border-sc-orange', 'bg-orange-50', 'text-sc-orange', 'font-semibold');
-                } else {
-                    btn.classList.remove('border-sc-orange', 'bg-orange-50', 'text-sc-orange', 'font-semibold');
-                }
-            });
-        }
-
-        // Toggle "Other" expectation input field
-        function toggleExpectationOther(checkbox) {
-            const otherInput = document.getElementById('input-expectation-other');
-            if (checkbox.checked) {
-                otherInput.classList.remove('hidden');
-                otherInput.focus();
-            } else {
-                otherInput.classList.add('hidden');
-            }
-        }
-
+// ... existing code ...
         // Append sample tag to textarea (comma-separated)
         function appendTag(textareaId, text) {
             const textarea = document.getElementById(textareaId);
@@ -936,124 +389,17 @@
             textarea.focus();
         }
 
-        // Handle budget radio selection style & reveal optional budget note
-        function handleBudgetChange(radioEl) {
-            document.querySelectorAll('.budget-option').forEach(opt => {
-                opt.classList.remove('border-sc-orange', 'bg-orange-50/40');
-            });
-            const parentLabel = radioEl.closest('.budget-option');
-            if (parentLabel) {
-                parentLabel.classList.add('border-sc-orange', 'bg-orange-50/40');
-            }
-            const budgetNote = document.getElementById('input-budget-note');
-            if (budgetNote) {
-                budgetNote.classList.remove('hidden');
-            }
-        }
-
-        // Render Post-Submit Summary Screen
-        function renderSummaryScreen() {
-            if (!submittedData) return;
-
-            document.getElementById('seo-brief-form').classList.add('hidden');
-            document.getElementById('progress-container').classList.add('hidden');
-            document.getElementById('intro-banner').classList.add('hidden');
-            document.getElementById('summary-screen').classList.remove('hidden');
-
-            const tsEl = document.getElementById('summary-timestamp');
-            if (tsEl) tsEl.textContent = `ส่งเมื่อ: ${submittedData.timestamp}`;
-
-            const expectationsHtml = submittedData.expectations
-                .map(item => `<li class="flex items-start gap-1.5"><span class="text-sc-orange">•</span><span>${escapeHtml(item)}</span></li>`)
-                .join('');
-
-            document.getElementById('summary-details-grid').innerHTML = `
-                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
-                    <p class="text-xs text-slate-400 font-medium">กลุ่มธุรกิจ (BU / Engine)</p>
-                    <p class="text-sc-navy font-semibold mt-1">${escapeHtml(submittedData.bu)}</p>
-                </div>
-                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
-                    <p class="text-xs text-slate-400 font-medium">ผู้กรอก & ช่องทางติดต่อ</p>
-                    <p class="text-sc-navy font-semibold mt-1">${escapeHtml(submittedData.name)} <span class="text-slate-400 font-normal">(${escapeHtml(submittedData.contact)})</span></p>
-                </div>
-                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 md:col-span-2">
-                    <p class="text-xs text-slate-400 font-medium">ชื่อแบรนด์ / โครงการที่โฟกัส</p>
-                    <p class="text-sc-navy font-semibold mt-1">${escapeHtml(submittedData.project)}</p>
-                </div>
-                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 md:col-span-2">
-                    <p class="text-xs text-slate-400 font-medium">ความคาดหวังจากการทำ SEO & AI Search</p>
-                    <ul class="text-slate-700 mt-1.5 space-y-1">${expectationsHtml}</ul>
-                </div>
-                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
-                    <p class="text-xs text-slate-400 font-medium">คำที่อยากให้ติด Google Search</p>
-                    <p class="text-slate-700 mt-1 whitespace-pre-line leading-relaxed">${escapeHtml(submittedData.googleKeywords)}</p>
-                </div>
-                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
-                    <p class="text-xs text-slate-400 font-medium">คำถามที่อยากให้ติด AI Search</p>
-                    <p class="text-slate-700 mt-1 whitespace-pre-line leading-relaxed">${escapeHtml(submittedData.aiKeywords)}</p>
-                </div>
-                <div class="p-4 rounded-2xl bg-orange-50/50 border border-orange-100 md:col-span-2">
-                    <p class="text-xs text-sc-orange font-medium">งบประมาณโดยประมาณสำหรับปีหน้า (ต่อเดือน)</p>
-                    <p class="text-sc-navy font-bold mt-1">${escapeHtml(submittedData.budget)}</p>
-                </div>
-                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 md:col-span-2">
-                    <p class="text-xs text-slate-400 font-medium">อินไซด์จุดขายเชิงลึก & คู่แข่งในทำเล</p>
-                    <p class="text-slate-700 mt-1 whitespace-pre-line leading-relaxed">${escapeHtml(submittedData.insights)}</p>
-                </div>
-            `;
-
-            // Populate Formatted Chat Message
-            const chatText = `📌 *SC SEO & AI Search Quick Brief*
-━━━━━━━━━━━━━━━━━━━━
-🏢 *กลุ่มธุรกิจ:* ${submittedData.bu}
-👤 *ผู้กรอก:* ${submittedData.name}
-📞 *ติดต่อกลับ:* ${submittedData.contact}
-🏠 *โครงการ/ธุรกิจ:* ${submittedData.project}
-
-🎯 *ความคาดหวัง:*
-${submittedData.expectations.map(e => `• ${e}`).join('\n')}
-
-🔍 *คำที่อยากให้ติด Google:*
-${submittedData.googleKeywords}
-
-🤖 *คำถามที่อยากให้ติด AI Search:*
-${submittedData.aiKeywords}
-
-💰 *Budget ปีหน้า (ต่อเดือน):* ${submittedData.budget}
-💡 *อินไซด์จุดขาย & คู่แข่งในทำเล:*
-${submittedData.insights}
-━━━━━━━━━━━━━━━━━━━━
-ส่งข้อมูลให้พิณ (SEO Executive) เรียบร้อยค่ะ 🙌`;
-
-            document.getElementById('chat-preview-box').textContent = chatText;
-            if (window.lucide) lucide.createIcons();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
+        // Handle budget radio selection style
+// ... existing code ...
         // Handle Form Submission & Auto-Sync to Google Sheet
         async function handleFormSubmit(event) {
             event.preventDefault();
-
-            if (currentStep < 3) {
-                goToStep(currentStep + 1);
-                return;
-            }
-
-            if (!validateStep(1) || !validateStep(2)) {
-                return;
-            }
 
             const selectedBudgetRadio = document.querySelector('input[name="budget"]:checked');
             if (!selectedBudgetRadio) {
                 showToast('กรุณาเลือกงบประมาณโดยประมาณ', 'เลือกตัวเลือกงบประมาณในข้อ 7 ก่อนกดส่งนะคะ', 'warning');
                 return;
             }
-
-            if (isSubmitting) return;
-            isSubmitting = true;
-
-            const submitBtn = document.getElementById('submit-brief-btn');
-            if (submitBtn) submitBtn.disabled = true;
 
             // Collect expectations
             const expectationsList = [];
@@ -1067,8 +413,8 @@ ${submittedData.insights}
             });
 
             const budgetNote = document.getElementById('input-budget-note').value.trim();
-            const fullBudget = budgetNote
-                ? `${selectedBudgetRadio.value} (${budgetNote})`
+            const fullBudget = budgetNote 
+                ? `${selectedBudgetRadio.value} (${budgetNote})` 
                 : selectedBudgetRadio.value;
 
             const now = new Date();
@@ -1093,60 +439,43 @@ ${submittedData.insights}
             // Render summary screen immediately
             renderSummaryScreen();
 
-            // Send data automatically to Google Sheet via embedded Webhook URL
-            const webhookUrl = (DEFAULT_WEBHOOK_URL || "https://script.google.com/macros/s/AKfycbww0wR4GkvcqONcRpnzxrXf-Z6u8oBegDkJAAbcuSXR0Uh7EO8QLqGs_i5ScRzXK-UeKw/exec").trim();
+            // Send data automatically to Google Sheet via embedded Webhook URL (using GET payload for 100% GitHub Pages compatibility)
+            const webhookUrl = (DEFAULT_WEBHOOK_URL || "https://script.google.com/macros/s/AKfycbyhNBHB4ZMBh4jugOvDwZtaMp4GpYbtIx0TtrhOMh01qYHMfgRu2-s6TnAX9AhP0GVXPA/exec").trim();
             const statusBanner = document.getElementById('sheet-sync-status-banner');
 
-            try {
-                if (webhookUrl) {
-                    statusBanner.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium bg-orange-50 text-sc-orange border border-orange-200';
-                    statusBanner.innerHTML = '<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i><span>กำลังส่งข้อมูลเข้า Google Sheet อัตโนมัติ...</span>';
-                    if (window.lucide) lucide.createIcons();
+            if (webhookUrl) {
+                statusBanner.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium bg-orange-50 text-sc-orange border border-orange-200';
+                statusBanner.innerHTML = '<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i><span>กำลังส่งข้อมูลเข้า Google Sheet อัตโนมัติ...</span>';
+                lucide.createIcons();
 
-                    try {
-                        await fetch(webhookUrl, {
-                            method: 'POST',
-                            mode: 'no-cors',
-                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                            body: JSON.stringify(submittedData)
-                        });
+                try {
+                    const targetUrl = `${webhookUrl}?payload=${encodeURIComponent(JSON.stringify(submittedData))}`;
+                    await fetch(targetUrl, {
+                        method: 'GET',
+                        mode: 'no-cors'
+                    });
 
-                        statusBanner.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
-                        statusBanner.innerHTML = '<i data-lucide="check-circle" class="w-3.5 h-3.5"></i><span>บันทึกข้อมูลเข้า Google Sheet อัตโนมัติเรียบร้อยแล้ว!</span>';
-                        if (window.lucide) lucide.createIcons();
-                        showToast('ส่งเข้า Google Sheet สำเร็จ!', 'ข้อมูลถูกบันทึกลงชีทของพิณเรียบร้อยแล้วค่ะ', 'success');
-                    } catch (error) {
-                        statusBanner.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200';
-                        statusBanner.innerHTML = '<i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i><span>ส่งอัตโนมัติไม่สำเร็จ กรุณากดคัดลอกส่งในแชตหรือโหลด CSV แทนนะคะ</span>';
-                        if (window.lucide) lucide.createIcons();
-                        showToast('เชื่อมต่อ Sheet ไม่สำเร็จ', 'สามารถกดคัดลอกสรุปส่งในแชตให้พิณได้เลยค่ะ', 'warning');
-                    }
-                } else {
-                    statusBanner.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-slate-200';
-                    statusBanner.innerHTML = '<i data-lucide="info" class="w-3.5 h-3.5 text-sc-orange"></i><span>พร้อมส่งต่อ: กดคัดลอกส่งในแชตให้พิณ หรือโหลดไฟล์ CSV ได้เลยค่ะ</span>';
-                    if (window.lucide) lucide.createIcons();
-                    showToast('สรุปข้อมูลบรีฟสำเร็จ!', 'คัดลอกส่งในแชตให้พิณหรือดาวน์โหลด CSV ได้เลยค่ะ', 'success');
+                    statusBanner.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+                    statusBanner.innerHTML = '<i data-lucide="check-circle" class="w-3.5 h-3.5"></i><span>บันทึกข้อมูลเข้า Google Sheet อัตโนมัติเรียบร้อยแล้ว!</span>';
+                    lucide.createIcons();
+                    showToast('ส่งเข้า Google Sheet สำเร็จ!', 'ข้อมูลถูกบันทึกลงชีทของพิณเรียบร้อยแล้วค่ะ', 'success');
+                } catch (error) {
+                    statusBanner.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200';
+                    statusBanner.innerHTML = '<i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i><span>ส่งอัตโนมัติไม่สำเร็จ กรุณากดคัดลอกส่งในแชตหรือโหลด CSV แทนนะคะ</span>';
+                    lucide.createIcons();
+                    showToast('เชื่อมต่อ Sheet ไม่สำเร็จ', 'สามารถกดคัดลอกสรุปส่งในแชตให้พิณได้เลยค่ะ', 'warning');
                 }
-            } finally {
-                isSubmitting = false;
-                if (submitBtn) submitBtn.disabled = false;
+            } else {
+                statusBanner.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-slate-200';
+                statusBanner.innerHTML = '<i data-lucide="info" class="w-3.5 h-3.5 text-sc-orange"></i><span>พร้อมส่งต่อ: กดคัดลอกส่งในแชตให้พิณ หรือโหลดไฟล์ CSV ได้เลยค่ะ</span>';
+                lucide.createIcons();
+                showToast('สรุปข้อมูลบรีฟสำเร็จ!', 'คัดลอกส่งในแชตให้พิณหรือดาวน์โหลด CSV ได้เลยค่ะ', 'success');
             }
         }
 
-        // Copy formatted chat message using Clipboard API with execCommand fallback
-        async function copyChatSummary() {
+        // Copy formatted chat message using document.execCommand('copy')
+        function copyChatSummary() {
             const textToCopy = document.getElementById('chat-preview-box').textContent;
-
-            if (navigator.clipboard && window.isSecureContext) {
-                try {
-                    await navigator.clipboard.writeText(textToCopy);
-                    showToast('คัดลอกข้อความสำเร็จ!', 'นำไปวางส่งให้พิณใน Line หรือ Microsoft Teams ได้เลยค่ะ', 'success');
-                    return;
-                } catch (e) {
-                    // Fallback below
-                }
-            }
-
             const tempTextArea = document.createElement('textarea');
             tempTextArea.value = textToCopy;
             tempTextArea.style.position = 'fixed';
@@ -1262,7 +591,7 @@ ${submittedData.insights}
                 toastIcon.innerHTML = '<i data-lucide="check" class="w-4 h-4"></i>';
             }
 
-            if (window.lucide) lucide.createIcons();
+            lucide.createIcons();
             toast.classList.remove('hidden');
 
             if (toastTimeout) clearTimeout(toastTimeout);
