@@ -1,3 +1,5 @@
+<!-- ... existing code ... -->
+            <!-- View Switcher Tabs -->
             <nav class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/60">
                 <button id="nav-form-btn" onclick="switchView('form')" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-white text-sc-navy shadow-sm">
                     <i data-lucide="file-edit" class="w-4 h-4 text-sc-orange"></i>
@@ -440,7 +442,7 @@ ${submittedData.insights}
             renderSummaryScreen();
 
             // Send data automatically to Google Sheet via embedded Webhook URL (using GET payload for 100% GitHub Pages compatibility)
-            const webhookUrl = (DEFAULT_WEBHOOK_URL || "https://script.google.com/macros/s/AKfycbyhNBHB4ZMBh4jugOvDwZtaMp4GpYbtIx0TtrhOMh01qYHMfgRu2-s6TnAX9AhP0GVXPA/exec").trim();
+            const webhookUrl = (DEFAULT_WEBHOOK_URL || "").trim();
             const statusBanner = document.getElementById('sheet-sync-status-banner');
 
             if (webhookUrl) {
