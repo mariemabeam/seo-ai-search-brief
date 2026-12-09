@@ -216,19 +216,39 @@
                         <input type="text" id="input-project" placeholder="เช่น บางกอก บูเลอวาร์ด ซิกเนเจอร์ พระราม 5, Reference สาทร-วงเวียนใหญ่, SCX Logistics" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-sc-orange focus:ring-2 focus:ring-orange-100 transition-all">
                     </div>
 
-                    <!-- Q3 & Q4: Submitter Name & Contact -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div class="space-y-2">
-                            <label for="input-name" class="block text-sm font-semibold text-sc-navy">
-                                3. ชื่อผู้กรอกบรีฟ & ทีมงาน <span class="text-sc-pink">*</span>
-                            </label>
-                            <input type="text" id="input-name" placeholder="เช่น คุณเอ (Brand Marketing)" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-sc-orange focus:ring-2 focus:ring-orange-100 transition-all">
-                        </div>
-                        <div class="space-y-2">
-                            <label for="input-contact" class="block text-sm font-semibold text-sc-navy">
-                                4. ช่องทางติดต่อกลับ (Line / เบอร์โทร / Email) <span class="text-sc-pink">*</span>
-                            </label>
-                            <input type="text" id="input-contact" placeholder="เช่น Line ID: xxx หรือ 08x-xxx-xxxx" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-sc-orange focus:ring-2 focus:ring-orange-100 transition-all">
+                    <!-- Q3: Submitter Name -->
+                    <div class="space-y-2">
+                        <label for="input-name" class="block text-sm font-semibold text-sc-navy">
+                            3. ชื่อผู้กรอกบรีฟ & ทีมงาน <span class="text-sc-pink">*</span>
+                        </label>
+                        <input type="text" id="input-name" placeholder="เช่น คุณเอ (Brand Marketing)" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-sc-orange focus:ring-2 focus:ring-orange-100 transition-all">
+                    </div>
+
+                    <!-- Q4: Contact Channels (แยก Line / เบอร์โทร / Email) -->
+                    <div class="space-y-2.5">
+                        <p class="block text-sm font-semibold text-sc-navy">
+                            4. ช่องทางติดต่อกลับ <span class="text-sc-pink">*</span>
+                            <span class="text-xs font-normal text-slate-400">(กรอกอย่างน้อย 1 ช่องทาง)</span>
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="space-y-1.5">
+                                <label for="input-line" class="flex items-center gap-1.5 text-xs font-medium text-slate-600">
+                                    <i data-lucide="message-circle" class="w-3.5 h-3.5 text-[#06C755]"></i> Line ID
+                                </label>
+                                <input type="text" id="input-line" placeholder="เช่น pin.sc" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-sc-orange focus:ring-2 focus:ring-orange-100 transition-all">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label for="input-phone" class="flex items-center gap-1.5 text-xs font-medium text-slate-600">
+                                    <i data-lucide="phone" class="w-3.5 h-3.5 text-sc-orange"></i> เบอร์โทร
+                                </label>
+                                <input type="tel" id="input-phone" inputmode="tel" placeholder="เช่น 08x-xxx-xxxx" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-sc-orange focus:ring-2 focus:ring-orange-100 transition-all">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label for="input-email" class="flex items-center gap-1.5 text-xs font-medium text-slate-600">
+                                    <i data-lucide="mail" class="w-3.5 h-3.5 text-sc-pink"></i> Email
+                                </label>
+                                <input type="email" id="input-email" inputmode="email" placeholder="เช่น name@scasset.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-sc-orange focus:ring-2 focus:ring-orange-100 transition-all">
+                            </div>
                         </div>
                     </div>
 
@@ -710,10 +730,18 @@
                 const bu = document.getElementById('input-bu').value.trim();
                 const project = document.getElementById('input-project').value.trim();
                 const name = document.getElementById('input-name').value.trim();
-                const contact = document.getElementById('input-contact').value.trim();
+                const { lineId, phone, email } = getContactFields();
 
-                if (!bu || !project || !name || !contact) {
-                    showToast('กรุณากรอกข้อมูลให้ครบถ้วน', 'โปรดระบุ BU, ชื่อโครงการ, ชื่อผู้กรอก และช่องทางติดต่อกลับนะคะ', 'warning');
+                if (!bu || !project || !name) {
+                    showToast('กรุณากรอกข้อมูลให้ครบถ้วน', 'โปรดระบุ BU, ชื่อโครงการ และชื่อผู้กรอกนะคะ', 'warning');
+                    return;
+                }
+                if (!lineId && !phone && !email) {
+                    showToast('กรุณาระบุช่องทางติดต่อกลับ', 'กรอก Line ID, เบอร์โทร หรือ Email อย่างน้อย 1 ช่องทางนะคะ', 'warning');
+                    return;
+                }
+                if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    showToast('รูปแบบ Email ไม่ถูกต้อง', 'โปรดตรวจสอบ Email อีกครั้ง เช่น name@scasset.com', 'warning');
                     return;
                 }
                 goToStep(2);
@@ -814,12 +842,19 @@
                 hour: '2-digit', minute: '2-digit'
             });
 
+            const contactFields = getContactFields();
+
             submittedData = {
                 timestamp: timestampStr,
                 bu: document.getElementById('input-bu').value.trim(),
                 name: document.getElementById('input-name').value.trim(),
                 project: document.getElementById('input-project').value.trim(),
-                contact: document.getElementById('input-contact').value.trim(),
+                // contact = ข้อความรวมเหมือนเดิม → Apps Script / ชีทเดิมใช้งานต่อได้โดยไม่ต้องแก้
+                contact: buildContactText(contactFields),
+                // ฟิลด์แยก (ถ้าอยากแยกคอลัมน์ในชีท ให้แก้ Apps Script เพิ่มให้อ่านค่าเหล่านี้)
+                lineId: contactFields.lineId,
+                phone: contactFields.phone,
+                email: contactFields.email,
                 expectations: expectationsList,
                 googleKeywords: document.getElementById('input-google-kw').value.trim(),
                 aiKeywords: document.getElementById('input-ai-kw').value.trim(),
@@ -905,7 +940,11 @@
                 </div>
                 <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
                     <p class="text-xs text-slate-400 font-medium">ช่องทางติดต่อกลับ</p>
-                    <p class="text-slate-700 font-medium mt-1">${escapeHtml(submittedData.contact)}</p>
+                    <div class="mt-1 space-y-0.5 text-slate-700 font-medium">
+                        <p><span class="text-xs text-slate-400 font-normal">Line:</span> ${escapeHtml(submittedData.lineId || '-')}</p>
+                        <p><span class="text-xs text-slate-400 font-normal">โทร:</span> ${escapeHtml(submittedData.phone || '-')}</p>
+                        <p><span class="text-xs text-slate-400 font-normal">Email:</span> ${escapeHtml(submittedData.email || '-')}</p>
+                    </div>
                 </div>
                 <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 md:col-span-2">
                     <p class="text-xs text-slate-400 font-medium">ความคาดหวังหลัก</p>
@@ -935,7 +974,9 @@
 ━━━━━━━━━━━━━━━━━━━━
 🏢 *กลุ่มธุรกิจ:* ${submittedData.bu}
 👤 *ผู้กรอก:* ${submittedData.name}
-📞 *ติดต่อกลับ:* ${submittedData.contact}
+💬 *Line:* ${submittedData.lineId || '-'}
+📞 *โทร:* ${submittedData.phone || '-'}
+✉️ *Email:* ${submittedData.email || '-'}
 🏠 *โครงการ/ธุรกิจ:* ${submittedData.project}
 
 🎯 *ความคาดหวัง:*
@@ -983,7 +1024,9 @@ ${submittedData.insights}
                 'BU / Engine',
                 'ผู้กรอก & ทีม',
                 'ชื่อแบรนด์ / โครงการ',
-                'ช่องทางติดต่อกลับ',
+                'Line ID',
+                'เบอร์โทร',
+                'Email',
                 'ความคาดหวัง SEO',
                 'Google Keywords',
                 'AI Search Prompts',
@@ -996,7 +1039,9 @@ ${submittedData.insights}
                 submittedData.bu,
                 submittedData.name,
                 submittedData.project,
-                submittedData.contact,
+                submittedData.lineId,
+                submittedData.phone,
+                submittedData.email,
                 submittedData.expectations.join(' | '),
                 submittedData.googleKeywords,
                 submittedData.aiKeywords,
@@ -1039,6 +1084,22 @@ ${submittedData.insights}
             document.getElementById('progress-container').classList.remove('hidden');
             document.getElementById('intro-banner').classList.remove('hidden');
             goToStep(1);
+        }
+
+        function getContactFields() {
+            return {
+                lineId: document.getElementById('input-line').value.trim(),
+                phone: document.getElementById('input-phone').value.trim(),
+                email: document.getElementById('input-email').value.trim()
+            };
+        }
+
+        function buildContactText({ lineId, phone, email }) {
+            const parts = [];
+            if (lineId) parts.push(`Line: ${lineId}`);
+            if (phone) parts.push(`โทร: ${phone}`);
+            if (email) parts.push(`Email: ${email}`);
+            return parts.join(' | ');
         }
 
         function escapeHtml(str) {
