@@ -698,7 +698,7 @@
     <!-- Application Logic -->
     <script>
         // Default Google Apps Script Web App URL for automatic Google Sheet sync
-        const DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxGVbzd2M8pFJmABA_w7EdmDb4qruJvciJ9jPDaJTyHr0KtHdmdyCD51YSgGwa6T0cCdQ/exec"; 
+        const DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyPSuYG9jbDmH_9kSVPmUCewX44Y8Z6INHyoEtaOf5e0DDdYxierDEN4fP-bLVgSsfH6Q/exec"; 
 
         window.onload = function() {
             lucide.createIcons();
@@ -930,7 +930,14 @@
                     }
 
                     statusBanner.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
-                    statusBanner.innerHTML = '<i data-lucide="check-circle" class="w-3.5 h-3.5"></i><span>บันทึกข้อมูลเข้า Google Sheet อัตโนมัติเรียบร้อยแล้ว!</span>';
+                    statusBanner.className = 'inline-flex flex-col items-center gap-1 px-4 py-2 rounded-2xl text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+                    var whereText = (result.spreadsheet ? 'ไฟล์ "' + result.spreadsheet + '" • ' : '')
+                        + (result.sheet ? 'แท็บ "' + result.sheet + '"' : '')
+                        + (result.row ? ' • แถวที่ ' + result.row : '');
+                    statusBanner.innerHTML = '<span class="inline-flex items-center gap-2"><i data-lucide="check-circle" class="w-3.5 h-3.5"></i><span>บันทึกข้อมูลเข้า Google Sheet อัตโนมัติเรียบร้อยแล้ว!</span></span>'
+                        + (whereText ? '<span class="text-[11px] font-normal text-emerald-700">' + escapeHtml(whereText) + '</span>' : '')
+                        + (result.url && /^https:\/\/docs\.google\.com\//.test(result.url)
+                            ? '<a href="' + escapeHtml(result.url) + '" target="_blank" rel="noopener noreferrer" class="text-[11px] underline text-emerald-800">เปิดชีทที่บันทึก</a>' : '');
                     document.getElementById('summary-message').innerHTML = '<strong class="text-sc-navy">พิณ (SEO Executive - SC)</strong> ได้รับข้อมูลเรียบร้อยแล้ว คุณสามารถกดคัดลอกข้อความสรุปเพื่อส่งให้พิณใน <strong class="text-sc-orange">Line / Microsoft Teams</strong> หรือดาวน์โหลดไฟล์ <strong class="text-emerald-700">CSV</strong> สำรองไว้ได้ทันทีค่ะ';
                     lucide.createIcons();
                     showToast('ส่งเข้า Google Sheet สำเร็จ!', 'ข้อมูลถูกบันทึกลงชีทของพิณเรียบร้อยแล้วค่ะ', 'success');
